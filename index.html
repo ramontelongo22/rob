@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#0a0a0a">
 <meta name="color-scheme" content="dark">
 <title>Rob Montelongo — AI for personal development</title>
+<meta name="author" content="Rob Montelongo">
 <meta name="description" content="I use AI to build tools for the work you do on yourself. Find your conflict language, read from The Climb to Self-Awareness and try LifeCoS.">
 <style>
 :root{
@@ -58,7 +59,7 @@ button:active,a:active{transform:scale(.975)}
  a:hover .i-ne{transform:translate(2px,-2px)}
  .btn.gold:hover:after{animation:flash .85s var(--ease)}
 }
-/* Opening shot. The photograph is the unmodified original, framed with a vector matte. */
+/* Opening shot. The smiling portrait is framed with a vector matte. */
 .hero{position:relative;isolation:isolate;overflow:hidden}
 .mast{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:3;padding:calc(14px + env(safe-area-inset-top,0px)) 0 14px}
 .identity,.mast-right{display:flex;align-items:center}
@@ -80,7 +81,10 @@ canvas{display:block;width:100%;height:100%;pointer-events:none}
 .wind{mask-image:linear-gradient(0deg,transparent,#000 13% 92%,transparent);-webkit-mask-image:linear-gradient(0deg,transparent,#000 13% 92%,transparent);position:absolute;width:142%;height:66%;left:-18%;top:20%;transform:rotate(-2deg)}
 .scene:after{content:"";position:absolute;inset:0 0 -44vw;background:linear-gradient(0deg,var(--bg) 7%,#0a0a0aee 26%,#0a0a0a70 46%,transparent 63%)}
 .lead{z-index:1;text-align:left;max-width:510px}
-.signal{font-size:10.5px;letter-spacing:.145em;color:#e0dfd9;padding-left:4px}
+.signal{font-size:clamp(9px,2.55vw,12px);letter-spacing:.12em;color:#e0dfd9;gap:10px}
+.hero-name{display:flex;align-items:center;gap:.56em;font:400 min(6.1vw,33px)/1.08 var(--serif);text-transform:uppercase;letter-spacing:.105em;white-space:nowrap;color:#eaca78;text-shadow:0 1px 8px #0009}
+.hero-name:before,.hero-name:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#d9b55b1a,#d9b55b)}
+.hero-name:after{transform:rotate(180deg)}
 h1{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-weight:900;font-size:min(10.25vw,57px);letter-spacing:-.026em;word-spacing:.025em;line-height:1.055;margin:16px 0 0}
 h1 span,h1 b{display:block;font-weight:inherit;white-space:nowrap}
 h1 em{font-weight:700;letter-spacing:-.054em;font-size:1.12em;line-height:.8;padding-right:.07em}
@@ -113,6 +117,9 @@ html:has(dialog[open]){overflow:hidden}
  .mast-right{gap:27px}
  .blkbx{font-size:13px}
  .identity{gap:15px}
+ .hero-name{font-size:clamp(24px,2.65vw,40px)}
+ .hero-name:before{display:none}
+ .hero-name:after{flex:none;width:2em}
  .menu-open{width:46px;height:46px}
  .edge{bottom:0}
  .scene{position:absolute;inset:0;height:auto;max-width:1600px;margin:auto}
@@ -136,6 +143,7 @@ html:has(dialog[open]){overflow:hidden}
 @media(min-width:1700px){.scene{mask-image:linear-gradient(90deg,transparent,#000 8% 90%,transparent)}}
 @media(max-width:380px){
  .fine{gap:6px}.identity{gap:9px}.mast-right{gap:12px}
+ .hero .blkbx{font-size:10px}.signal{letter-spacing:.095em}
  .hero-link .btn{min-height:52px}.lead .bio{margin-top:18px}.hero-link{margin-top:18px}
 }
 @media(max-width:799px) and (max-aspect-ratio:1/1) and (min-aspect-ratio: 1/2) and (max-height:760px){
@@ -154,8 +162,8 @@ html:has(dialog[open]){overflow:hidden}
  .universe{animation:orbit 1.75s var(--ease) backwards}
  .wind{animation:arrive 1.8s .1s var(--ease) backwards}
  .wind canvas{animation:tide 7s ease-in-out infinite alternate}
- .signal,.mast,.bio,.hero-link{animation:arrive .86s var(--ease) backwards}
- .signal{animation-delay:.18s}
+ .hero-name,.mast,.bio,.hero-link{animation:arrive .86s var(--ease) backwards}
+ .hero-name{animation-delay:.12s}
  .signal .dot:before{animation:pulse 2.35s ease-out infinite}
  h1 span{overflow:hidden;padding:.08em 0 .23em;margin:-.08em 0 -.23em}
  h1 b{animation:titleIn .98s .12s var(--ease) backwards}
@@ -675,8 +683,8 @@ body:has(#draft:focus) .dock{display:none}
 </svg>
 <header class="hero" id="home">
   <div class="mast wrap">
-    <div class="identity"><svg class="ico i-rm" aria-hidden="true" viewBox="0 0 122 78"><use href="#i-rm"/></svg> <span>Rob Montelongo</span></div>
-    <div class="mast-right"><span class="blkbx">BLKBX</span><button type="button" class="round menu-open" aria-label="Open menu" aria-haspopup="dialog" aria-controls="menu"><i></i><i></i></button></div>
+    <div class="identity"><svg class="ico i-rm" aria-hidden="true" viewBox="0 0 122 78"><use href="#i-rm"/></svg> <span class="blkbx">BLKBX</span></div>
+    <div class="mast-right"><div class="eyebrow signal"><i class="dot"></i>Building with AI</div><button type="button" class="round menu-open" aria-label="Open menu" aria-haspopup="dialog" aria-controls="menu"><i></i><i></i></button></div>
   </div>
   <div class="scene">
     <div class="stage">
@@ -688,7 +696,7 @@ body:has(#draft:focus) .dock{display:none}
     </div>
   </div>
   <div class="lead wrap">
-    <div class="eyebrow signal"><i class="dot"></i>Building with AI</div>
+    <p class="hero-name">Rob Montelongo</p>
     <h1><span><b>I use AI to build</b></span>
     <span><b>tools for the work</b></span>
     <span><b>you do on <em>yourself.</em></b></span></h1>
